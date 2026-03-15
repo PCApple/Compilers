@@ -1,0 +1,21 @@
+#start_function
+int foo():
+int-list: a, b, c, d
+float-list:
+    assign, a, 0
+    assign, b, 2
+    assign, c, 3
+    assign, d, 2
+    breq, else, a, b
+    add, a, a, c
+    goto, end
+else:
+    breq, final-else, b, d
+    sub, b, c, b
+    assign, b, 3
+    goto, end
+final-else:
+    sub, a, c, a
+end:  
+    return, c
+#end_function

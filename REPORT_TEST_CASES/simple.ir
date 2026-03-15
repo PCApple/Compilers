@@ -1,0 +1,8 @@
+#start_function
+void main():
+int-list: a, b, c
+float-list:
+    assign a, 1
+    assign b, 2
+    add c, a, b
+#end_function

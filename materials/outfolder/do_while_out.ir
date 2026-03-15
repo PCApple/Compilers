@@ -1,0 +1,13 @@
+#start_function
+int boo():
+int-list: a, c, t0
+float-list: 
+    assign, a, 10
+    assign, c, 2
+loop:
+    sub, a, a, 1
+    brleq, loop, a, c
+    add, t0, a, a
+    return, t0
+#end_function
+

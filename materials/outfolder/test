@@ -1,0 +1,139 @@
+1. 
+    a.
+        lshi 3, ti, t1 //Cost = 1
+        add rb, t1, t2 //Cost = 2
+        lw t2, t3 //Cost = 7
+        lshi 3, t3, t4 //Cost = 1
+        add ra, t4, t5 //Cost = 2
+        muli 5, rj, t6 //Cost = 4
+        lshi 3, t6, t7 //Cost = 1
+        add ra, t7, t8 //Cost = 2
+        lw t8, t9 //Cost = 7
+        sw, t9, t5 //Cost = 4
+        TOTAL COST = 
+    b.
+
+    c.
+        lshi 3, ti, t1 //Cost = 1
+        add rb, t1, t2 //Cost = 2
+        lw t2, t3 //Cost = 7
+        lshi 3, t3, t4 //Cost = 1
+        muli 5, rj, t5 //Cost = 4
+        lshi 3, t5, t6 //Cost = 1
+        mmc t4, t6, t8 //Cost = 12
+        TOTAL COST = 28
+        the greedy algorithm has a lower cost than the naive algorithm by  cycle.
+    d.
+    
+2.
+
+
+
+    a.
+        Live Range:
+        out: 2-(14+)
+        curr: 3-13
+        cond1: 5,6
+        cond2: 8,9
+        test: 7,(8-)
+    b. 
+    c.
+        out: r0
+        curr: r1
+        cond1: r2
+        cond2: r2
+        test: r2
+        1.  start: // label for start of program
+        2.      r0:= 0
+        3.      r1:= n
+        4.  loop: // label for loop entry
+        5.      r2 := r1 == 0
+        6.      br r2, done // branch to label done if c = true
+        7.      r2:= r2 & 1
+        8.      r2 := r2 == 0
+        9.      br r2, updateloop
+        10.     r0 := r0 + 1
+        11. updateloop:
+        12.     r1 := r1 >> 1
+        13.     jmp loop // branch to label loop
+        14. done: // label for loop exit and return out
+3.
+    a.
+        1. t1 := X + i
+        2. t2 := *t1
+        3. Z* := t2
+        4. t4 := t1 + i
+        5. t5 := N + t2
+        6. t6 := *t5
+        7. t7 := t4 + t6
+        Live Range:
+        t1: 1-(4-)
+        t2: 2-(5-)
+        t4: 4-(7-)
+        t5: 5-(6-)
+        t6: 6-(7-)
+        t7: 7
+        Colors:
+        t1: r0
+        t2: r1
+        t4: r0
+        t5: r1
+        t6: r1
+        t7: r0
+        Code With Register Allocation:
+        1. r0 := X + i
+        2. r1 := *r0
+        3. Z* := r1
+        4. r0 := r0 + i
+        5. r1 := N + r1
+        6. r1 := *r1
+        7. r0 := r0 + r1
+        Code With Instruction Scheduling
+        1. r0 := X + i
+        2. r0 := r0 + i
+        3. r1 := *r0
+        4. Z* := r1
+        b.
+        Instruction Scheduling:
+        1. t1 := X + i
+        2. t2 := *t1
+        3. t4 := t1 + i
+        4. *Z := t2
+        5. t5 := N + t2
+        6. t6 := *t5 // one extra cycle
+        7. t7 := t4 + t6
+        Live Range:
+        t1: 1-(3-)
+        t2: 2-(5-)
+        t4: 3-(7-)
+        t5: 5-(6-)
+        t6: 6-(7-)
+        t7: 7
+        Colors:
+        t1: r0
+        t2: r1
+        t4: r0
+        t5: r1
+        t6: r1
+        t7: r0
+        Code With Register Allocation:
+        1. r0 := X + i
+        2. r1 := *r0
+        3. r0 := r0 + i
+        4. *Z := r1
+        5. r1 := N + r1
+        6. r1 := *r1
+        7. r0 := r0 + r1
+        
+
+
+
+
+
+        
+        
+
+
+
+
+

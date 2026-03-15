@@ -1,0 +1,17 @@
+#start_function
+int ma():
+int-list: a, b, c, d
+float-list:
+    assign, a, 0
+    assign, b, 2
+    assign, c, 3
+    assign, d, 2
+    breq, else, a, b
+    add, a, a, c
+    goto, end
+else:
+    sub, b, c, b
+    assign, b, 3
+end:   
+    return, b
+#end_function

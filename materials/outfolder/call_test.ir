@@ -1,0 +1,13 @@
+#start_function
+int foo(int x, int y, int z, int w):
+int-list: 
+float-list:
+    return, w
+#end_function
+
+#start_function
+void main():
+int-list: x
+float-list:
+    callr, x, foo, 1, 2, 3, 4
+#end_function

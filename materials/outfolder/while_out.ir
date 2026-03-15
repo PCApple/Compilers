@@ -1,0 +1,14 @@
+#start_function
+int bar():
+int-list: a, c
+float-list: 
+    assign, a, 10
+    assign, c, 2
+loop:
+    brleq, endloop, a, c
+    sub, a, a, 1
+    goto, loop
+endloop:
+    return, a
+#end_function
+

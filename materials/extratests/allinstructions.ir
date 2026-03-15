@@ -1,0 +1,459 @@
+#start_function
+void func_assign():
+int-list: a, b
+float-list:
+    assign, a, 1
+    assign, b, -1
+    call, puti, a
+    call, putc, 10
+    assign, a, b
+    call, puti, a
+    call, putc, 10
+#end_function
+
+#start_function
+void func_add():
+int-list: a, b, c
+float-list:
+    add, c, -4, 2
+    call, puti, c
+    call, putc, 10
+    assign, a, 1
+    add, c, 1, a
+    call, puti, c
+    call, putc, 10
+    add, c, a, 2
+    call, puti, c
+    call, putc, 10
+    assign, b, -3
+    add, c, a, b
+    call, puti, c
+    call, putc, 10
+end:
+#end_function
+
+#start_function
+void func_sub():
+int-list: a, b, c
+float-list:
+    sub, c, 4, 2
+    call, puti, c
+    call, putc, 10
+    assign, a, 1
+    sub, c, 1, a
+    call, puti, c
+    call, putc, 10
+    sub, c, a, 2
+    call, puti, c
+    call, putc, 10
+    assign, b, 3
+    sub, c, a, b
+    call, puti, c
+    call, putc, 10
+end:
+#end_function
+
+#start_function
+void func_mult():
+int-list: a, b, c
+float-list:
+    mult, c, 4, 2
+    call, puti, c
+    call, putc, 10
+    assign, a, 1
+    mult, c, 1, a
+    call, puti, c
+    call, putc, 10
+    mult, c, a, -2
+    call, puti, c
+    call, putc, 10
+    assign, b, 3
+    mult, c, a, b
+    call, puti, c
+    call, putc, 10
+end:
+#end_function
+
+#start_function
+void func_div():
+int-list: a, b, c
+float-list:
+    div, c, 4, 2
+    call, puti, c
+    call, putc, 10
+    assign, a, 10
+    div, c, 1, a
+    call, puti, c
+    call, putc, 10
+    div, c, a, -2
+    call, puti, c
+    call, putc, 10
+    assign, b, 3
+    div, c, a, b
+    call, puti, c
+    call, putc, 10
+end:
+#end_function
+
+#start_function
+void func_and():
+int-list: a, b, c
+float-list:
+    and, c, 0, 0
+    call, puti, c
+    call, putc, 10
+    assign, a, 1
+    and, c, 0, a
+    call, puti, c
+    call, putc, 10
+    and, c, a, 0
+    call, puti, c
+    call, putc, 10
+    assign, b, 1
+    and, c, a, b
+    call, puti, c
+    call, putc, 10
+end:
+#end_function
+
+#start_function
+void func_or():
+int-list: a, b, c
+float-list:
+    or, c, 0, 0
+    call, puti, c
+    call, putc, 10
+    assign, a, 1
+    or, c, 0, a
+    call, puti, c
+    call, putc, 10
+    or, c, a, 0
+    call, puti, c
+    call, putc, 10
+    assign, b, 1
+    or, c, a, b
+    call, puti, c
+    call, putc, 10
+end:
+#end_function
+
+#start_function
+void func_goto():
+int-list:
+float-list:
+    goto branched
+    call, puti, 0
+    call, putc, 10
+    branched:
+    call, puti, 1
+    call, putc, 10
+end:
+#end_function
+
+#start_function
+void func_breq():
+int-list: a, b
+float-list:
+    breq, one_imm, 0, 0
+    goto fail
+    one_imm:
+    assign, a, 2
+    breq, fail, a, 1
+    breq, two_reg, 2, a
+    goto fail
+    two_reg:
+    assign, b, 2
+    breq, pass, a, b
+    fail:
+    call, puti, 0
+    call, putc, 10
+    goto end
+    pass:
+    call, puti, 1
+    call, putc, 10
+    end:
+#end_function
+
+#start_function
+void func_brneq():
+int-list: a, b
+float-list:
+    brneq, one_imm, 1, 0
+    goto fail
+    one_imm:
+    assign, a, 2
+    brneq, fail, a, 2
+    brneq, two_reg, 1, a
+    goto fail
+    two_reg:
+    assign, b, 1
+    brneq, pass, a, b
+    fail:
+    call, puti, 0
+    call, putc, 10
+    goto end
+    pass:
+    call, puti, 1
+    call, putc, 10
+    end:
+#end_function
+
+#start_function
+void func_brlt():
+int-list: a, b, c
+float-list:
+    brlt, one_imm, 1, 2
+    goto fail
+    one_imm:
+    assign, a, 2
+    brlt, fail, a, 2
+    brlt, two_reg, 1, a
+    goto fail
+    two_reg:
+    assign, b, 3
+    brlt, pass, a, b
+    fail:
+    call, puti, 0
+    call, putc, 10
+    goto end
+    pass:
+    call, puti, 1
+    call, putc, 10
+    end:
+#end_function
+
+#start_function
+void func_brgt():
+int-list: a, b, c
+float-list:
+    brgt, one_imm, 2, 1
+    goto fail
+    one_imm:
+    assign, a, 2
+    brgt, fail, a, 3
+    brgt, two_reg, 3, a
+    goto fail
+    two_reg:
+    assign, b, 1
+    brgt, pass, a, b
+    fail:
+    call, puti, 0
+    call, putc, 10
+    goto end
+    pass:
+    call, puti, 1
+    call, putc, 10
+    end:
+#end_function
+
+#start_function
+void func_brgeq():
+int-list: a, b
+float-list:
+    brgeq, one_imm, 2, 1
+    goto fail
+    one_imm:
+    assign, a, 2
+    brgeq, fail, a, 3
+    brgeq, two_reg, 2, a
+    goto fail
+    two_reg:
+    assign, b, 2
+    brgeq, pass, a, b
+    fail:
+    call, puti, 0
+    call, putc, 10
+    goto end
+    pass:
+    call, puti, 1
+    call, putc, 10
+    end:
+#end_function
+
+#start_function
+void func_brleq():
+int-list: a, b
+float-list:
+    brleq, one_imm, 1, 2
+    goto fail
+    one_imm:
+    assign, a, 2
+    brleq, fail, a, 1
+    brleq, two_reg, 2, a
+    goto fail
+    two_reg:
+    assign, b, 2
+    brleq, pass, a, b
+    fail:
+    call, puti, 0
+    call, putc, 10
+    goto end
+    pass:
+    call, puti, 1
+    call, putc, 10
+    end:
+#end_function
+
+#start_function
+void func_call():
+int-list: a
+float-list:
+    call, puti, 1
+    call, putc, 10
+    assign, a, 2
+    call, puti, a
+    call, putc, 10
+end:
+#end_function
+
+#start_function
+void func_array_store_and_load():
+int-list: arr[4], a, b, c
+float-list:
+    assign, a, 2
+    assign, b, 3
+    array_store, 1, arr, 0
+    array_store, b, arr, 1
+    array_store, 2, arr, a
+    array_store, a, arr, b
+    array_load, c, arr, 0
+    call, puti, c
+    call, putc, 10
+    array_load, c, arr, 1
+    call, puti, c
+    call, putc, 10
+    array_load, c, arr, a
+    call, puti, c
+    call, putc, 10
+    array_load, c, arr, b
+    call, puti, c
+    call, putc, 10
+end:
+#end_function
+
+#start_function
+void func_assign_array():
+int-list: arr[2], a, c
+float-list:
+    assign, a, 3
+    assign, arr, 2, a
+    array_load, c, arr, 0
+    call, puti, c
+    call, putc, 10
+    array_load, c, arr, 1
+    call, puti, c
+    call, putc, 10
+end:
+#end_function
+
+#start_function
+int func_return_const():
+int-list:
+float-list:
+    return 5
+end:
+#end_function
+
+#start_function
+int func_return_var(int a):
+int-list:
+float-list:
+    return a
+end:
+#end_function
+
+
+#start_function
+void func_geti():
+int-list: a
+float-list:
+    callr, a, geti
+    call, puti, a
+    call, putc, 10
+end:
+#end_function
+
+#start_function
+void func_getc():
+int-list: a
+float-list:
+    callr, a, getc
+    call, putc, a
+    call, putc, 10
+end:
+#end_function
+
+#start_function
+void main():
+int-list: a
+float-list:
+    test_assign:
+    call, func_assign
+    call, putc, 10
+    test_add:
+    call, func_add
+    call, putc, 10
+    test_sub:
+    call, func_sub
+    call, putc, 10
+    test_mult:
+    call, func_mult
+    call, putc, 10
+    test_div:
+    call, func_div
+    call, putc, 10
+    test_and:
+    call, func_and
+    call, putc, 10
+    test_or:
+    call, func_or
+    call, putc, 10
+    test_goto:
+    call, func_goto
+    call, putc, 10
+    test_breq:
+    call, func_breq
+    call, putc, 10
+    test_brneq:
+    call, func_brneq
+    call, putc, 10
+    test_brlt:
+    call, func_brlt
+    call, putc, 10
+    test_brgt:
+    call, func_brgt
+    call, putc, 10
+    test_brgeq:
+    call, func_brgeq
+    call, putc, 10
+    test_brleq:
+    call, func_brleq
+    call, putc, 10
+    test_call:
+    call, func_call
+    call, putc, 10
+    test_return_const:
+    callr, a, func_return_const
+    call, puti, a
+    call, putc, 10
+    call, putc, 10
+    test_func_return_var:
+    assign, a, 4
+    callr, a, func_return_var, a
+    call, puti, a
+    call, putc, 10
+    call, putc, 10
+    test_array_store_and_load:
+    call, func_array_store_and_load
+    call, putc, 10
+    test_assign_array:
+    call, func_assign_array
+    call, putc, 10
+    test_geti:
+    call, func_geti
+    call, putc, 10
+    test_getc:
+    call, func_getc
+    call, putc, 10
+return:
+#end_function

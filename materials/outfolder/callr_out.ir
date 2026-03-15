@@ -1,0 +1,28 @@
+#start_function
+int test(int n1, int n2, int n3, int n4, int n5, int n6):
+int-list: 
+float-list: 
+    mult, n2, n1, n2
+    mult, n3, n2, n3
+
+
+    mult, n4, n3, n4
+    mult, n5, n4, n5
+    mult, n6, n5, n6
+    mult, n6, n6, n6
+    return, n6
+#end_function
+
+#start_function
+void main():
+int-list: ret, a, b, c, d, e, f
+float-list: 
+    assign, c, 5
+    assign, f, 5
+    assign, e, 5
+    assign, a, 5
+    assign, b, 5
+    assign, d, 5
+    callr, ret, test, a, b, c, d, e, f
+#end_function
+

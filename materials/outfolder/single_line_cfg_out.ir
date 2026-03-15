@@ -1,0 +1,24 @@
+#start_function
+void test(int n1, int n2, int n3, int n4, int n5, int n6):
+int-list: 
+float-list: 
+    goto, block3
+block1:
+    goto, block4
+block2:
+    goto, block1
+block3:
+    goto, block2
+block4:
+#end_function
+
+#start_function
+void main():
+int-list: a, b, c
+float-list: 
+    assign, a, 0
+    assign, b, 2
+    assign, c, 3
+    call, test, a, b, c, a, b, c
+#end_function
+

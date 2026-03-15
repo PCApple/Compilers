@@ -1,0 +1,30 @@
+#start_function
+void main():
+int-list:
+float-list: r0(r2), r1(r), r0(pr), r2(err), r0(t), r3(x), r4(t2), r4(t3)
+    callr, r3(x), getf
+    assign, r2(err), 0.000001
+    assign, r1(r), r3(x)
+    brlt, EXIT, r3(x), 0.
+LABEL0:
+    mult, r0(r2), r1(r), r1(r)
+    sub, r4(t2), r0(r2), r3(x)
+    assign, r0(t), r4(t2)
+    brgeq, LABEL1, r0(t), 0.
+    sub, r4(t2), 0., r0(t)
+    assign, r0(t), r4(t2)
+LABEL1:
+    brleq, LABEL2, r0(t), r2(err)
+    assign, r0(pr), r1(r)
+    div, r4(t3), r3(x), r1(r)
+    add, r4(t3), r4(t3), r1(r)
+    div, r4(t3), r4(t3), 2.
+    assign, r1(r), r4(t3)
+    breq, LABEL2, r0(pr), r1(r)
+    goto, LABEL0
+LABEL2:
+    call, putf, r1(r)
+    call, putc, 10
+EXIT:
+#end_function
+

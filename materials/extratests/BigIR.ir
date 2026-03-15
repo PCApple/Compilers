@@ -1,0 +1,161 @@
+#startfunction
+void busyWork()
+int-list: a, b, c
+float-list:
+    assign, a, 1
+    assign, b, 2
+    add, c, a, b
+    sub, c, c, a
+    mult, c, c, b
+#end_function
+#start_function
+int addReg(int a, int b)
+int-list: c
+float-list:
+    add, c, a, b
+    return, c
+#end_function
+
+#start_function
+int addOne(int a)
+int-list: b
+float-list:
+    add, b, a, 1
+    return, b
+#end_function
+
+#start_function
+int subReg(int a, int b)
+int-list: c
+float-list:
+    sub, c, a, b
+    return, c
+#end_function
+
+#start_function
+int subOne(int a)
+int-list: b
+float-list:
+    sub, b, a, 1
+    return, b
+#end_function
+
+#start_function
+int mulReg(int a, int b)
+int-list: c
+float-list:
+    mult, c, a, b
+    return, c
+#end_function
+
+#start_function
+int mulTwo(int a)
+int-list: b
+float-list:
+    mult, b, a, 2
+    return, b
+#end_function
+
+#start_function
+int divReg(int a, int b)
+int-list: c
+float-list:
+    div, c, a, b
+    return, c
+#end_function
+
+#start_function
+int divTwo(int a)
+int-list: b
+float-list:
+    div, b, a, 2
+    return, b
+#end_function
+
+#start_function
+int andReg(int a, int b)
+int-list: c
+float-list:
+    and, c, a, b
+    return, c
+#end_function
+
+#start_function
+int isOdd(int a)
+int-list: b
+float-list:
+    and b, a, 1
+    return, b
+#end_function
+
+#start_function
+int orReg(int a, int b)
+int-list: c
+float-list:
+    or, c, a, b
+    return, c
+#end_function
+
+#start_function
+int make15(int a)
+int-list: b
+float-list:
+    or, b, a, 15
+    return, b
+#end_function
+
+#start_function
+void main()
+int-list: a, b, c, d, e, f, g, h, i, j, k, l, m, n, p, q, o[100]
+float-list:
+    assign, a, 1
+    assign, b, 2
+    callr, c, addReg, a, b
+    callr, d, addOne, c
+    breq, endbreq, d, 4
+    add, d, d, 100
+    goto, done
+    endbreq:
+    callr, e, subReg, d, c
+    callr, f, subOne, e
+    brneq, endbrneq, f, 1
+    add, f, f, 100
+    goto, done
+    endbrneq:
+    add, f, f, 2
+    callr, g, mulReg, f, c
+    callr, h, mulTwo, g
+    brlt, endbrlt, h, 13
+    add, h, h, 100
+    goto, done
+    endbrlt:
+    callr, i, divReg, h, b
+    callr, j, divTwo, i
+    brgt, endbrgt, j, 1
+    add j, j, 100
+    goto, done
+    endbrgt:
+    callr, k, andReg, j, 1
+    callr, l, isOdd, k
+    brgeq, endbrgeq, l, 1
+    add, l, l, 100
+    goto, done
+    endbrgeq:
+    callr, m, orReg, l, b
+    callr, n, make15, m
+    brleq, endbrleq, n, 15
+    add, n, n, 100
+    goto, done
+    endbrleq:
+    assign, o, 100, 100
+    assign, p, 50
+    array_store, p, o, 0
+    array_load, q, o, 0
+    breq, endbreqtwo, q, 50
+    add q, q, 100
+    goto, done
+    endbreqtwo: 
+    call, busyWork
+    done:
+    or, n, n, 0
+#end_function

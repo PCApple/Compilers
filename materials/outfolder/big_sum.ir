@@ -1,0 +1,19 @@
+#start_function
+void main():
+int-list: a, b, c, d, t0, t1, t2, t3, t01, t23, t0123, dummy1, dummy2
+float-list:
+    assign, dummy1, 12
+    assign, dummy2, 34
+    assign, a, 1
+    assign, b, 2
+    assign, c, 3
+    assign, d, 4
+    add, t0, a, b
+    add, t1, c, d
+    add, t01, t0, t1
+    add, t23, t2, t3
+    add, t0123, t01, t23
+    call, puti, t0123
+    call, puti, dummy1
+    call, puti, dummy2
+#end_function

@@ -1,0 +1,28 @@
+#start_function
+int blah():
+int-list: a, b, c, d, keep
+float-list:
+    assign, b, 2
+beginning:
+    assign, a, 0
+    sub, b, b, 1
+    breq, end, b, 0
+    assign, keep, 3
+    assign, c, 3
+    assign, d, 2
+    goto, second
+second:
+    assign, c, 3
+    assign, d, 2
+    goto, third
+third:
+    assign, c, 3
+    assign, d, 2
+    goto, fourth
+fourth:
+    assign, c, 3
+    assign, d, 2
+    goto, beginning
+end: 
+    return, keep
+#end_function

@@ -1,0 +1,25 @@
+#start_function
+int critical_second():
+int-list: b, c
+float-list: 
+    assign, b, 2
+    add, c, 2, b
+    return, c
+#end_function
+
+#start_function
+int critical_first():
+int-list: a, c
+float-list: 
+    add, a, 0, 2
+    add, a, a, 2
+    add, c, a, 0
+    return, c
+#end_function
+
+#start_function
+void main():
+int-list: 
+float-list: 
+#end_function
+

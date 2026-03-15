@@ -1,0 +1,19 @@
+#start_function
+void test(int n1, int n2, int n3, int n4, int n5, int n6):
+int-list: 
+float-list: 
+#end_function
+
+#start_function
+void main():
+int-list: a, b, c, d, e, f
+float-list: 
+    assign, c, 5
+    assign, f, 5
+    assign, d, 5
+    assign, e, 5
+    assign, a, 5
+    assign, b, 5
+    call, test, a, b, c, d, e, f
+#end_function
+

@@ -1,0 +1,38 @@
+#start_function
+int fizz():
+int-list: a, b, c, L[100]
+float-list: 
+    assign, a, 0
+    assign, b, 2
+    add, c, a, b
+    array_store, c, L, 1
+    return, c
+#end_function
+
+#start_function
+int buzz():
+int-list: a, b, c, L[100]
+float-list: 
+    add, a, 0, 2
+    assign, b, a
+    add, a, a, 2
+    add, c, a, 0
+    array_store, 10, L, b
+    return, c
+#end_function
+
+#start_function
+int fuzz():
+int-list: c, L[100]
+float-list: 
+    assign, L, 100, 90
+    array_load, c, L, 1
+    return, c
+#end_function
+
+#start_function
+void main():
+int-list: 
+float-list: 
+#end_function
+

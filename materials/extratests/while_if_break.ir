@@ -1,0 +1,19 @@
+#start_function
+int moo():
+int-list: a, b, t0, c
+float-list:
+    assign, a, 15
+    assign, b, 20
+    assign, c, 2
+loop:
+    brleq, endloop, a, c
+    sub, a, a, 1
+    sub, b, b, 2
+    brneq, else, b, c
+    goto, endloop
+else:
+    goto, loop
+endloop:
+    add, t0, a, a
+    return, a
+#end_function

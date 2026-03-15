@@ -1,0 +1,16 @@
+#start_function
+int blah():
+int-list: a
+float-list: 
+    assign, a, 0
+    goto, second
+second:
+    goto, third
+third:
+    goto, fourth
+fourth:
+    goto, end
+end:
+    return, a
+#end_function
+

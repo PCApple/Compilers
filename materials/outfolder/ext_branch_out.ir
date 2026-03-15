@@ -1,0 +1,18 @@
+#start_function
+int blah():
+int-list: a, b
+float-list: 
+    assign, a, 0
+    assign, b, 2
+    breq, secondif, a, b
+    goto, end
+secondif:
+    breq, thirdif, a, a
+    assign, b, 3
+thirdif:
+    breq, end, a, a
+    assign, b, 3
+end:
+    return, b
+#end_function
+
